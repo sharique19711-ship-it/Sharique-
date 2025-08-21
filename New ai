@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Offline AI Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+    #chat { border:1px solid #ccc; height:300px; overflow-y:auto; background:white; padding:10px; margin-bottom:10px; }
+    input { width:70%; padding:8px; }
+    button { padding:8px; }
+  </style>
+</head>
+<body>
+  <h2>Offline AI Chatbot</h2>
+  <div id="chat"></div>
+  <input id="userInput" placeholder="Type here..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    const chatDiv = document.getElementById("chat");
+    const userInput = document.getElementById("userInput");
+
+    // Simple offline AI responses
+    const responses = {
+      "hello": "Hello! How are you?",
+      "hi": "Hi there! I am your AI assistant.",
+      "how are you": "I am just code, but thanks for asking!",
+      "what is your name": "I am Offline AI Chatbot.",
+      "bye": "Goodbye! Talk to you later."
+    };
+
+    function sendMessage() {
+      const message = userInput.value.toLowerCase().trim();
+      if (!message) return;
+      chatDiv.innerHTML += "<p><b>You:</b> " + message + "</p>";
+      userInput.value = "";
+
+      let reply = "I don't understand that.";
+      for (let key in responses) {
+        if (message.includes(key)) {
+          reply = responses[key];
+          break;
+        }
+      }
+
+      chatDiv.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+  </script>
+</body>
+</html>
